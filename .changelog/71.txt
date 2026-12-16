@@ -1,0 +1,3 @@
+```release-note:enhancement
+submodule/create: Adds `custom_session_timeouts` to `organization_settings` to set Atlas UI session timeouts
+```

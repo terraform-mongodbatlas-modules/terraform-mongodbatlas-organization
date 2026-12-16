@@ -14,6 +14,14 @@ resource "mongodbatlas_organization" "this" {
   operations_contact           = var.organization_settings != null ? var.organization_settings.operations_contact : null
   skip_default_alerts_settings = var.skip_default_alerts_settings
 
+  dynamic "custom_session_timeouts" {
+    for_each = try(var.organization_settings.custom_session_timeouts, null) != null ? [var.organization_settings.custom_session_timeouts] : []
+    content {
+      absolute_session_timeout_in_seconds = custom_session_timeouts.value.absolute_session_timeout_in_seconds
+      idle_session_timeout_in_seconds     = custom_session_timeouts.value.idle_session_timeout_in_seconds
+    }
+  }
+
   dynamic "service_account" {
     for_each = try(var.credentials.type, null) == "SERVICE_ACCOUNT" ? [1] : []
     content {
