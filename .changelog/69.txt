@@ -1,0 +1,7 @@
+```release-note:enhancement
+submodule/create: Adds `operations_contact` to `organization_settings` to set the organization operations contact
+```
+
+```release-note:note
+provider/mongodbatlas: Requires minimum version 2.18 to support `operations_contact` on `mongodbatlas_organization`
+```
