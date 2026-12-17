@@ -33,7 +33,7 @@ variable "federation_settings_id" {
 }
 
 variable "organization_settings" {
-  description = "Organization settings to configure on the new organization. Secure-by-default: multi_factor_auth_required and restrict_employee_access default to true. custom_session_timeouts applies to Atlas UI sessions only. Terraform manages both timeouts, so omitting the object or a field inside it removes that timeout from the organization."
+  description = "Organization settings to configure on the new organization. Secure-by-default: multi_factor_auth_required and restrict_employee_access default to true. custom_session_timeouts applies to Atlas UI sessions only. Terraform manages both timeouts, so omitting the object or a field inside it removes that timeout from the organization. See https://www.mongodb.com/docs/atlas/tutorial/manage-organization-settings/ for details on session timeouts."
   type = object({
     api_access_list_required   = optional(bool)
     multi_factor_auth_required = optional(bool, true)
