@@ -1,5 +1,14 @@
 ## (Unreleased)
 
+NOTES:
+
+* provider/mongodbatlas: Requires minimum version 2.18 to support `operations_contact` on `mongodbatlas_organization` ([#70](https://github.com/terraform-mongodbatlas-modules/terraform-mongodbatlas-organization/pull/70))
+
+ENHANCEMENTS:
+
+* submodule/create: Adds `custom_session_timeouts` to `organization_settings` to set Atlas UI session timeouts ([#71](https://github.com/terraform-mongodbatlas-modules/terraform-mongodbatlas-organization/pull/71))
+* submodule/create: Adds `operations_contact` to `organization_settings` to set the organization operations contact ([#70](https://github.com/terraform-mongodbatlas-modules/terraform-mongodbatlas-organization/pull/70))
+
 ## 1.0.0 (October 28, 2026)
 
 BUG FIXES:
