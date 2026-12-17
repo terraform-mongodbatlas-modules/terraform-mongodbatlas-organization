@@ -136,7 +136,7 @@ Default: `null`
 
 ### <a name="input_organization_settings"></a> [organization\_settings](#input\_organization\_settings)
 
-Description: Organization settings to configure on the new organization. Secure-by-default: multi\_factor\_auth\_required and restrict\_employee\_access default to true. custom\_session\_timeouts applies to Atlas UI sessions only. Terraform manages both timeouts, so omitting the object or a field inside it removes that timeout from the organization.
+Description: Organization settings to configure on the new organization. Secure-by-default: multi\_factor\_auth\_required and restrict\_employee\_access default to true. custom\_session\_timeouts applies to Atlas UI sessions only. Terraform manages both timeouts, so omitting the object or a field inside it removes that timeout from the organization. See https://www.mongodb.com/docs/atlas/tutorial/manage-organization-settings/ for details on session timeouts.
 
 Type:
 
