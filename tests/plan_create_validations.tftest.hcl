@@ -37,6 +37,11 @@ run "create_new_org_with_pak" {
   }
 
   assert {
+    condition     = length(mongodbatlas_organization.this.custom_session_timeouts) == 0
+    error_message = "custom_session_timeouts should not render a block when organization_settings is null."
+  }
+
+  assert {
     condition     = mongodbatlas_organization.this.description == "org key"
     error_message = "description should be set when credentials.type is API_KEY."
   }
@@ -176,6 +181,10 @@ run "create_org_with_settings" {
       gen_ai_features_enabled    = false
       security_contact           = "security@example.com"
       operations_contact         = "ops@example.com"
+      custom_session_timeouts = {
+        absolute_session_timeout_in_seconds = 7200
+        idle_session_timeout_in_seconds     = 600
+      }
     }
   }
 
@@ -205,8 +214,47 @@ run "create_org_with_settings" {
   }
 
   assert {
+    condition     = mongodbatlas_organization.this.custom_session_timeouts[0].absolute_session_timeout_in_seconds == 7200
+    error_message = "absolute_session_timeout_in_seconds should be 7200."
+  }
+
+  assert {
+    condition     = mongodbatlas_organization.this.custom_session_timeouts[0].idle_session_timeout_in_seconds == 600
+    error_message = "idle_session_timeout_in_seconds should be 600."
+  }
+
+  assert {
     condition     = output.resource_policy_ids == {}
     error_message = "resource_policy_ids should be empty when resource_policies is not set."
+  }
+}
+
+run "create_org_with_empty_custom_session_timeouts" {
+  command = plan
+
+  module {
+    source = "./modules/create"
+  }
+
+  providers = {
+    mongodbatlas             = mongodbatlas
+    mongodbatlas.org_creator = mongodbatlas
+  }
+
+  variables {
+    name                  = "test-org-empty-timeouts"
+    credentials           = { type = "API_KEY", description = "org key" }
+    organization_settings = { custom_session_timeouts = {} }
+  }
+
+  assert {
+    condition     = length(mongodbatlas_organization.this.custom_session_timeouts) == 1
+    error_message = "An empty custom_session_timeouts object should render one empty block."
+  }
+
+  assert {
+    condition     = mongodbatlas_organization.this.custom_session_timeouts[0].absolute_session_timeout_in_seconds == null && mongodbatlas_organization.this.custom_session_timeouts[0].idle_session_timeout_in_seconds == null
+    error_message = "Both timeouts should be null in an empty custom_session_timeouts block."
   }
 }
 
