@@ -40,6 +40,7 @@ variable "organization_settings" {
     restrict_employee_access   = optional(bool, true)
     gen_ai_features_enabled    = optional(bool)
     security_contact           = optional(string)
+    operations_contact         = optional(string)
   })
   default = null
 }

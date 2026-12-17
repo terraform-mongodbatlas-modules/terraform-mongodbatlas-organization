@@ -175,6 +175,7 @@ run "create_org_with_settings" {
       restrict_employee_access   = true
       gen_ai_features_enabled    = false
       security_contact           = "security@example.com"
+      operations_contact         = "ops@example.com"
     }
   }
 
@@ -196,6 +197,11 @@ run "create_org_with_settings" {
   assert {
     condition     = mongodbatlas_organization.this.security_contact == "security@example.com"
     error_message = "security_contact should be security@example.com."
+  }
+
+  assert {
+    condition     = mongodbatlas_organization.this.operations_contact == "ops@example.com"
+    error_message = "operations_contact should be ops@example.com."
   }
 
   assert {

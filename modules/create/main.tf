@@ -11,6 +11,7 @@ resource "mongodbatlas_organization" "this" {
   restrict_employee_access     = var.organization_settings != null ? var.organization_settings.restrict_employee_access : true
   gen_ai_features_enabled      = var.organization_settings != null ? var.organization_settings.gen_ai_features_enabled : null
   security_contact             = var.organization_settings != null ? var.organization_settings.security_contact : null
+  operations_contact           = var.organization_settings != null ? var.organization_settings.operations_contact : null
   skip_default_alerts_settings = var.skip_default_alerts_settings
 
   dynamic "service_account" {
