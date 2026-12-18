@@ -1,5 +1,7 @@
 ## (Unreleased)
 
+## 1.1.0 (December 18, 2026)
+
 NOTES:
 
 * provider/mongodbatlas: Requires minimum version 2.18 to support `operations_contact` on `mongodbatlas_organization` ([#70](https://github.com/terraform-mongodbatlas-modules/terraform-mongodbatlas-organization/pull/70))
